@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#16251b" />
+    <title>Code Update Tracker</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <!-- APP HEADER -->
+    <header class="header">
+      <h2>Code Tracker</h2>
+      <span id="status">Offline</span>
+    </header>
+
+    <main class="container">
+      <!-- MAIN GITHUB REPOSITORY -->
+      <section class="card">
+        <h3>GitHub Repository</h3>
+
+        <input id="repoOwner" placeholder="Repository owner" />
+        <input id="repoName" placeholder="Repository name" />
+
+        <button id="saveRepo">Save Repository</button>
+
+        <div class="repository-info">
+          <p>Currently Tracking</p>
+          <strong id="repositoryDisplay">No repository selected</strong>
+          <small id="branchDisplay">Branch: Not selected</small>
+        </div>
+      </section>
+
+      <!-- COMPANION REPOSITORY -->
+      <section class="card">
+        <h3>Code Comparison</h3>
+
+        <p>Main game vs companion app</p>
+
+        <label for="compareRepoOwner">Companion App Owner</label>
+        <input id="compareRepoOwner" placeholder="Companion repository owner" />
+
+        <label for="compareRepoName">Companion App Repository</label>
+        <input id="compareRepoName" placeholder="Companion repository name" />
+
+        <label for="compareRepoBranch">Companion App Branch</label>
+        <input id="compareRepoBranch" placeholder="main" value="main" />
+
+        <button id="saveComparisonRepo">Save Comparison Repository</button>
+
+        <div class="repository-info">
+          <p>Companion App Repository</p>
+
+          <strong id="comparisonRepositoryDisplay">
+            No comparison repository selected
+          </strong>
+
+          <small id="comparisonBranchDisplay"> Branch: Not selected </small>
+        </div>
+      </section>
+
+      <!-- GITHUB AUTHENTICATION -->
+      <section class="card">
+        <h3>GitHub API Access</h3>
+
+        <p>
+          Add a fine-grained GitHub token to increase API limits and access
+          private repositories that your token is authorized to read.
+        </p>
+
+        <label for="githubToken">Personal Access Token</label>
+        <input
+          id="githubToken"
+          type="password"
+          placeholder="Paste your GitHub token"
+          autocomplete="off"
+          spellcheck="false"
+        />
+
+        <div class="token-actions">
+          <button id="saveGitHubToken" type="button">Save Token</button>
+          <button id="removeGitHubToken" type="button" class="secondary-button">
+            Remove Token
+          </button>
+        </div>
+
+        <small id="githubTokenStatus">No token saved.</small>
+
+        <p class="security-note">
+          Security: this browser app stores the token in localStorage.
+          Anyone who can access this browser profile or inspect the app may
+          be able to retrieve it. Use a fine-grained token with read-only
+          Contents permission, and never publish this app with your token saved.
+        </p>
+      </section>
+
+      <!-- CROSS-REPOSITORY ANALYSIS -->
+      <section class="card">
+        <h3>Repository Analysis</h3>
+
+        <p>
+          Compare game calculations and mechanics against your companion app.
+        </p>
+
+        <button id="compareRepositories">Compare Repositories</button>
+
+        <p id="codeCompareStatus">Waiting for comparison.</p>
+
+        <!-- Live comparison progress -->
+        <div id="comparisonProgress" class="comparison-progress" hidden>
+          <div class="progress-heading">
+            <strong id="comparisonProgressLabel">Preparing comparison...</strong>
+            <strong id="comparisonProgressPercent">0%</strong>
+          </div>
+          <progress id="comparisonProgressBar" max="100" value="0">0%</progress>
+          <small id="comparisonProgressDetail">Waiting to download source files.</small>
+        </div>
+
+        <!-- Repository comparison details -->
+        <div id="codeCompareResults">
+          <p>No analysis available yet.</p>
+        </div>
+      </section>
+
+      <!-- UPDATE MONITOR -->
+      <section class="card">
+        <h3>Update Monitor</h3>
+
+        <div class="commit-info">
+          <p>Latest Developer Commit</p>
+
+          <strong id="latestCommit">Not checked</strong>
+
+          <p id="commitMessage">Waiting for GitHub update...</p>
+
+          <small id="commitDate"> Date: Not available </small>
+        </div>
+
+        <button id="checkUpdates">Check for Updates</button>
+
+        <button id="markIntegrated" disabled>Mark Updates as Integrated</button>
+
+        <!-- INTEGRATION PROGRESS -->
+        <div class="integration-progress">
+          <p>Integration Progress</p>
+
+          <strong id="integrationPercent">0%</strong>
+
+          <div class="progress-track">
+            <div id="integrationBar" class="progress-fill"></div>
+          </div>
+
+          <small id="integrationCount"> 0 of 0 files integrated </small>
+        </div>
+      </section>
+
+      <!-- DEVELOPER HISTORY -->
+      <section class="card">
+        <h3>Developer History</h3>
+
+        <p>Recent GitHub commits</p>
+
+        <div id="commitHistory">
+          <p>No commit history loaded.</p>
+        </div>
+      </section>
+
+      <!-- CHANGE SUMMARY -->
+      <section class="card">
+        <h3>Change Summary</h3>
+
+        <div class="stats">
+          <div>
+            <strong id="added">0</strong>
+            <span>Added</span>
+          </div>
+
+          <div>
+            <strong id="modified">0</strong>
+            <span>Modified</span>
+          </div>
+
+          <div>
+            <strong id="removed">0</strong>
+            <span>Removed</span>
+          </div>
+
+          <div>
+            <strong id="renamed">0</strong>
+            <span>Renamed</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- CHANGED FILES -->
+      <section class="card">
+        <h3>Changed Files</h3>
+
+        <div id="fileList">No updates detected.</div>
+      </section>
+    </main>
+
+    <!-- APPLICATION SCRIPT -->
+    <script type="module" src="js/app.js"></script>
+  </body>
+</html>

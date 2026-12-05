@@ -1,0 +1,73 @@
+
+name: Unzip Upload
+
+on:
+  workflow_dispatch:
+
+  push:
+    paths:
+      - "*.zip"
+      - "**/*.zip"
+
+permissions:
+  contents: write
+
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+
+    steps:
+      # Download repository files
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # Find and extract ZIP files
+      - name: Extract ZIP files
+        id: extract
+        shell: bash
+        run: |
+          set -e
+
+          mkdir -p /tmp/zip_extract
+
+          FOUND=0
+
+          while IFS= read -r -d '' ZIP; do
+            echo "Processing: $ZIP"
+
+            NAME=$(basename "$ZIP" .zip)
+            DEST="/tmp/zip_extract/$NAME"
+
+            mkdir -p "$DEST"
+
+            unzip -q "$ZIP" -d "$DEST"
+
+            # Copy extracted contents into repository
+            rsync -a \
+              --exclude='.git/' \
+              --exclude='.github/' \
+              "$DEST/" ./
+
+            FOUND=1
+
+            # Remove processed ZIP
+            rm "$ZIP"
+
+          done < <(find . -type f -name "*.zip" -not -path "./.git/*" -print0)
+
+          echo "found=$FOUND" >> "$GITHUB_OUTPUT"
+
+      # Commit extracted files
+      - name: Commit changes
+        if: steps.extract.outputs.found == '1'
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@users.noreply.github.com"
+
+          git add -A
+
+          git diff --cached --quiet && exit 0
+
+          git commit -m "Extract uploaded ZIP files"
+
+          git push
